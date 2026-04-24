@@ -1,36 +1,137 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Habit Tracker
 
-## Getting Started
+Aplicativo web minimalista para acompanhamento de hábitos diários com foco em construir e manter sequências (streaks) consistentes.
 
-First, run the development server:
+## Funcionalidades Principais
+
+- **Criar hábitos personalizados** - Defina nomes para seus hábitos (ex: "Exercitar-se", "Ler 30 min")
+- **Lista de hábitos** - Visualize todos os hábitos ativos em uma interface limpa
+- **Completar hábitos** - Marque seus hábitos como realizados no dia atual
+- **Streaks** - Acompanhe sua sequência de dias consecutivos
+- **Histórico** - Consulta um calendário simples com os últimos 30 dias de atividade
+
+## Fluxo do Usuário
+
+1. O usuário acessa o aplicativo e visualiza a lista de hábitos
+2. Clica em "Novo Hábito" e define um nome para o hábito
+3. No dia seguinte (ou no mesmo), acessa e clica no hábito para marcar como feito
+4. Visualiza seu streak atual e histórico recente
+
+## Tecnologias Utilizadas
+
+| Camada | Tecnologia |
+|--------|------------|
+| Frontend | Next.js 16 (App Router), React 19 |
+| Backend | API Routes do Next.js |
+| Banco de Dados | MongoDB |
+| ORM | Mongoose |
+| Autenticação | NextAuth.js |
+| Estilização | Tailwind CSS 4 |
+| Linguagem | TypeScript |
+
+## Pré-requisitos
+
+- Node.js 18+ instalado
+- Conta no MongoDB (local ou MongoDB Atlas)
+
+## Como Rodar o Projeto
+
+### 1. Instalar dependências
+
+```bash
+npm install
+```
+
+### 2. Configurar variáveis de ambiente
+
+Crie um arquivo `.env.local` na raiz do projeto com as seguintes variáveis:
+
+```env
+MONGODB_URI=sua_url_do_mongodb
+NEXTAUTH_SECRET=seu_secret_aqui
+NEXTAUTH_URL=http://localhost:3000
+```
+
+### 3. Iniciar o servidor de desenvolvimento
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 4. Acessar o aplicativo
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Abra [http://localhost:3000](http://localhost:3000) no seu navegador.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Scripts Disponíveis
 
-## Learn More
+| Comando | Descrição |
+|---------|-----------|
+| `npm run dev` | Inicia o servidor de desenvolvimento |
+| `npm run build` | Cria o build de produção |
+| `npm run start` | Inicia o servidor de produção |
+| `npm run lint` | Executa o linter |
 
-To learn more about Next.js, take a look at the following resources:
+## Estrutura do Banco de Dados
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### User
+```json
+{
+  "_id": "ObjectId",
+  "email": "string",
+  "password": "string (hash)",
+  "createdAt": "Date"
+}
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Habit
+```json
+{
+  "_id": "ObjectId",
+  "userId": "ObjectId",
+  "name": "string",
+  "createdAt": "Date",
+  "isActive": "boolean"
+}
+```
 
-## Deploy on Vercel
+### HabitCompletion
+```json
+{
+  "_id": "ObjectId",
+  "habitId": "ObjectId",
+  "date": "Date (apenas data)",
+  "createdAt": "Date"
+}
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Estrutura de Pastas
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```
+app/                    # Next.js App Router
+├── api/               # API Routes
+├── (auth)/            # Páginas de autenticação
+├── habits/           # Páginas de hábitos
+└── page.tsx          # Página inicial
+
+components/            # Componentes React
+lib/                   # Utilitários e conexão com BD
+models/                # Modelos Mongoose
+types/                 # Definições TypeScript
+```
+
+## Deploy
+
+O aplicativo pode ser implantado no Vercel ou em qualquer provedor que suporte Next.js.
+
+Para deploy no Vercel:
+1. Conecte o repositório ao Vercel
+2. Configure as variáveis de ambiente no painel do Vercel
+3. O deploy será iniciado automaticamente
+
+## Funcionalidades Futuras
+
+- Notificações e lembretes
+- Metas e recompensas
+- Estatísticas avançadas
+- Compartilhamento de hábitos
+- Aplicativo mobile nativo

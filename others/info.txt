@@ -1,0 +1,8 @@
+opencode
+
+/ "barra" para comandos
+
+/mcps
+
+context7 (mcp com documentação de diversas tecnologias de desenvolvimento de software)
+
